@@ -1,3 +1,9 @@
 [gd_scene format=3 uid="uid://b0jq4gvow52uq"]
 
-[node name="Character" type="Node2D" unique_id=1864651188]
+[ext_resource type="Texture2D" uid="uid://sxjsaf0usq81" path="res://Sprite/Idle (8).png" id="1_lkv7d"]
+
+[node name="Character" type="Area2D" unique_id=1349860587]
+
+[node name="Girl" type="Sprite2D" parent="." unique_id=467399826]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_lkv7d")
