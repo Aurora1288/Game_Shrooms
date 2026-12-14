@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://crub6n67e5kqw"
-path="res://.godot/imported/Eastwood Italic.woff-fcf4de791cadbe97a5c55bb68965f5fe.fontdata"
+path="res://.godot/imported/Eastwood Italic.woff-cbfecb2332026c8ac69029a2f391b07b.fontdata"
 
 [deps]
 
-source_file="res://Scripts/Eastwood Italic.woff"
-dest_files=["res://.godot/imported/Eastwood Italic.woff-fcf4de791cadbe97a5c55bb68965f5fe.fontdata"]
+source_file="res://Sprite/Eastwood Italic.woff"
+dest_files=["res://.godot/imported/Eastwood Italic.woff-cbfecb2332026c8ac69029a2f391b07b.fontdata"]
 
 [params]
 

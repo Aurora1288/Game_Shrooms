@@ -2,13 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://bj7j1h420sm4s" path="res://Sprite/vecteezy_green-grass-background-grass-landscape-green-field_52434071.jpg" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://b0jq4gvow52uq" path="res://Scenes/character.tscn" id="2_jjvhh"]
-[ext_resource type="PackedScene" uid="uid://cg3bgcmxr7odk" path="res://shrooms.tscn" id="3_kry3j"]
+[ext_resource type="PackedScene" uid="uid://cg3bgcmxr7odk" path="res://Scenes/shrooms.tscn" id="3_kry3j"]
 [ext_resource type="PackedScene" uid="uid://cig0vnjyfnc03" path="res://Scenes/hud.tscn" id="4_jjvhh"]
 
 [node name="Main" type="Node" unique_id=1288033121]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1219996457]
-position = Vector2(579.00006, 158)
+position = Vector2(236, 121)
 scale = Vector2(1.057869, 1.0509259)
 texture = ExtResource("1_8gbba")
 
@@ -19,3 +19,6 @@ position = Vector2(541, 528)
 position = Vector2(947, 138)
 
 [node name="HUD" parent="." unique_id=2094142585 instance=ExtResource("4_jjvhh")]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1562083729]
+position = Vector2(951, 69)

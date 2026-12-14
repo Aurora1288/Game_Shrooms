@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b0jq4gvow52uq"]
 
 [ext_resource type="Texture2D" uid="uid://sxjsaf0usq81" path="res://Sprite/Idle (8).png" id="1_lkv7d"]
-[ext_resource type="Script" uid="uid://dttlgsad4xbwy" path="res://Scenes/character.gd" id="1_ushfy"]
+[ext_resource type="Script" uid="uid://dttlgsad4xbwy" path="res://Scripts/character.gd" id="1_ushfy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lkv7d"]
 size = Vector2(320.00003, 502.49994)
