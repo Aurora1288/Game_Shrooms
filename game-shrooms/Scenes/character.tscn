@@ -14,6 +14,7 @@ position = Vector2(-17.99999, -1.4999998)
 scale = Vector2(0.39999995, 0.39999995)
 shape = SubResource("RectangleShape2D_lkv7d")
 
-[node name="Girl" type="Sprite2D" parent="." unique_id=467399826]
-scale = Vector2(0.4, 0.4)
+[node name="GirlSprite" type="Sprite2D" parent="CollisionShape2D" unique_id=467399826]
+position = Vector2(44.999985, 3.75)
+scale = Vector2(1.0000002, 1.0000002)
 texture = ExtResource("1_lkv7d")

@@ -1,16 +1,20 @@
 [gd_scene format=3 uid="uid://cg3bgcmxr7odk"]
 
+[ext_resource type="Script" uid="uid://cpd22iiooo1d6" path="res://shrooms.gd" id="1_fy8oj"]
 [ext_resource type="Texture2D" uid="uid://c22g6kwjg0t8j" path="res://Sprite/tallShroom_red.png" id="1_xova4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xova4"]
-size = Vector2(25, 39)
+size = Vector2(77, 73)
 
 [node name="Shrooms" type="Area2D" unique_id=1242169707]
-
-[node name="TallShroomRed" type="Sprite2D" parent="." unique_id=11376521]
-scale = Vector2(1.7, 1.7)
-texture = ExtResource("1_xova4")
+script = ExtResource("1_fy8oj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=583710806]
-position = Vector2(2.5, 9.5)
+position = Vector2(-1.5, 24.500002)
+scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_xova4")
+
+[node name="ShroomSprite" type="Sprite2D" parent="CollisionShape2D" unique_id=11376521]
+position = Vector2(1.4999998, -24.499998)
+scale = Vector2(1.6999998, 1.6999998)
+texture = ExtResource("1_xova4")
