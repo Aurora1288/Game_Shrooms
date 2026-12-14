@@ -1,3 +1,37 @@
 [gd_scene format=3 uid="uid://cig0vnjyfnc03"]
 
+[ext_resource type="Script" uid="uid://cuf5ycmykwlne" path="res://Scenes/hud.gd" id="1_e0onf"]
+
 [node name="HUD" type="CanvasLayer" unique_id=2094142585]
+script = ExtResource("1_e0onf")
+
+[node name="LabelScore" type="Label" parent="." unique_id=1503648240]
+offset_left = 38.0
+offset_top = 12.0
+offset_right = 258.0
+offset_bottom = 89.0
+text = "Score: 123"
+uppercase = true
+resize_font_to_fit = true
+
+[node name="LabelLife" type="Label" parent="." unique_id=2002278845]
+offset_left = 954.0
+offset_top = 5.0
+offset_right = 1134.0
+offset_bottom = 71.0
+text = "Lives: 3"
+resize_font_to_fit = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=890483940]
+offset_left = 447.0
+offset_top = 246.0
+offset_right = 688.0
+offset_bottom = 508.0
+
+[node name="ButtonStart" type="Button" parent="VBoxContainer" unique_id=1252023517]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+action_mode = 0
+text = "Start"
+
+[connection signal="pressed" from="VBoxContainer/ButtonStart" to="." method="_on_button_start_pressed"]
