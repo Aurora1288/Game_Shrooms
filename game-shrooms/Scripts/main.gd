@@ -20,6 +20,7 @@ func spawn() -> Node2D:
 	var instance = object_scene.instantiate()
 	instance.position = Vector2(random_x, random_y)
 	add_child(instance)
+	instance.add_points.connect($HUD.new_points)
+
 	return(instance)
-	
 	
