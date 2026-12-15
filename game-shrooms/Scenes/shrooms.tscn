@@ -20,3 +20,4 @@ scale = Vector2(1.6999998, 1.6999998)
 texture = ExtResource("1_xova4")
 
 [node name="Timer" type="Timer" parent="." unique_id=498619964]
+autostart = true

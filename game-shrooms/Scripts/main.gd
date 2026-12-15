@@ -10,7 +10,8 @@ var remove_rectangle : Array[Rect2] = [
 	
 func _on_timer_timeout() -> void:
 	spawn()
- 
+	timer.start(timer.wait_time - timer_down)
+	
 func spawn() -> Node2D:
 	var size_screen = get_viewport_rect().size
 	var random_x = randf_range(0.0, size_screen.x)
@@ -20,3 +21,4 @@ func spawn() -> Node2D:
 	instance.position = Vector2(random_x, random_y)
 	add_child(instance)
 	return(instance)
+	
