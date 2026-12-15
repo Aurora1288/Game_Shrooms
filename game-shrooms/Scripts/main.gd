@@ -1,8 +1,12 @@
 extends Node2D
 
-var object_scene: PackedScene = preload("res://Scenes/shrooms.tscn")
 @onready var timer: Timer = $Timer
+var object_scene: PackedScene = preload("res://Scenes/shrooms.tscn")
 
+signal add_lives(score: int)
+
+var plus_points = 10
+var plus_lives = -1
 var timer_down: float = 0.02
 var remove_rectangle : Array[Rect2] = [
 	Rect2(0,0,75,220),
@@ -21,6 +25,15 @@ func spawn() -> Node2D:
 	instance.position = Vector2(random_x, random_y)
 	add_child(instance)
 	instance.add_points.connect($HUD.new_points)
-
+	delete_spawn(instance)
+	
 	return(instance)
 	
+func delete_spawn(instance):
+	await get_tree().create_timer(5).timeout	
+	if is_instance_valid(instance):
+		instance.queue_free()
+		add_lives.emit(plus_lives)
+		
+func _ready() -> void:
+	add_lives.connect($HUD.new_lives)
