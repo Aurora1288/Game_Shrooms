@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://brunpn0bsptxu"]
-
-[ext_resource type="Texture2D" uid="uid://c22g6kwjg0t8j" path="res://Sprite/tallShroom_red.png" id="1_fw5d0"]
-
-[node name="Shrooms" type="Node2D" unique_id=1255758568]
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=70300517]
-texture = ExtResource("1_fw5d0")
