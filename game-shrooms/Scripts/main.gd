@@ -3,7 +3,7 @@ extends Node2D
 var object_scene: PackedScene = preload("res://Scenes/shrooms.tscn")
 @onready var timer: Timer = $Timer
 
-var timer_down: float = 0.05
+var timer_down: float = 0.02
 var remove_rectangle : Array[Rect2] = [
 	Rect2(0,0,75,220),
 	Rect2(0,950,75,1150)]
@@ -21,4 +21,5 @@ func spawn() -> Node2D:
 	instance.position = Vector2(random_x, random_y)
 	add_child(instance)
 	return(instance)
+	
 	
