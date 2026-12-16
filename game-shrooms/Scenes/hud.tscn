@@ -40,4 +40,10 @@ theme_override_font_sizes/font_size = 50
 action_mode = 0
 text = "Start"
 
+[node name="ButtonDifficulty" type="Button" parent="Menu" unique_id=2102495029]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fccik")
+theme_override_font_sizes/font_size = 50
+text = "Difficulty"
+
 [connection signal="pressed" from="Menu/ButtonStart" to="." method="_on_button_start_pressed"]

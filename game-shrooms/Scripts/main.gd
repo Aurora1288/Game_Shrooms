@@ -1,6 +1,8 @@
 extends Node2D
 
 @onready var timer: Timer = $Timer
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
+
 var object_scene: PackedScene = preload("res://Scenes/shrooms.tscn")
 
 signal add_lives(score: int)
@@ -17,6 +19,7 @@ func _on_timer_timeout() -> void:
 	timer.start(timer.wait_time - timer_down)
 	
 func spawn() -> Node2D:
+	
 	var size_screen = get_viewport_rect().size
 	var random_x = randf_range(0.0, size_screen.x)
 	var random_y = randf_range(0.0, size_screen.y)
@@ -34,6 +37,11 @@ func delete_spawn(instance):
 	if is_instance_valid(instance):
 		instance.queue_free()
 		add_lives.emit(plus_lives)
-		
+		audio_stream_player_2d.play()
+
 func _ready() -> void:
 	add_lives.connect($HUD.new_lives)
+	$HUD.start_game.connect(on_start_game)
+
+func on_start_game() -> void:
+	_on_timer_timeout()

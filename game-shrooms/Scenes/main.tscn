@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://blofu8u748msj" path="res://Scripts/main.gd" id="1_kry3j"]
 [ext_resource type="PackedScene" uid="uid://b0jq4gvow52uq" path="res://Scenes/character.tscn" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://cig0vnjyfnc03" path="res://Scenes/hud.tscn" id="4_jjvhh"]
+[ext_resource type="AudioStream" uid="uid://bcvjwctqfcl1t" path="res://Sprite/shrawangaikwad-bass-drop-186085.mp3" id="5_kry3j"]
 
 [node name="Main" type="Node2D" unique_id=832151065]
 script = ExtResource("1_kry3j")
@@ -23,6 +24,8 @@ position = Vector2(951, 69)
 
 [node name="Timer" type="Timer" parent="." unique_id=381991388]
 wait_time = 2.0
-autostart = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=100657220]
+stream = ExtResource("5_kry3j")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
