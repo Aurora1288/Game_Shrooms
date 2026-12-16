@@ -4,11 +4,14 @@ extends CanvasLayer
 @onready var label_lives: Label = $LabelLives
 @onready var button_start: Button = $Menu/ButtonStart
 @onready var button_difficulty: Button = $Menu/ButtonDifficulty
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
+
 
 signal start_game()
 
 var total_lives = 2
 var total_points = 0
+
 
 func _on_button_start_pressed() -> void:
 	button_start.hide ()
@@ -21,11 +24,23 @@ func new_points(points = 0):
 	print("tata")
 
 func new_lives(points = 1):
+	if total_lives <= 0:
+		total_lives = 1
+		return
 	total_lives += points
 	label_lives.text = "Lives: " + str(total_lives)
 	print("tata")
-
+	if total_lives <= 0:
+		game_over()
+		return
+		
+		
 func _ready() -> void:
 	new_points()
 	new_lives()
 		
+func game_over():
+	audio_stream_player_2d.play()
+	await get_tree().create_timer(2).timeout
+	get_tree().reload_current_scene()
+	

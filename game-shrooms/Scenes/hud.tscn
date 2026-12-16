@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cuf5ycmykwlne" path="res://Scripts/hud.gd" id="1_e0onf"]
 [ext_resource type="FontFile" uid="uid://w6c7bhbjcgqt" path="res://Eastwood Italic.otf" id="2_fccik"]
+[ext_resource type="AudioStream" uid="uid://cnt5xsc18rb2d" path="res://Sprite/mori_sound-fx-loose-cartoon-521523.mp3" id="3_bjfho"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2094142585]
 script = ExtResource("1_e0onf")
@@ -13,6 +14,7 @@ offset_right = 250.0
 offset_bottom = 92.0
 theme_override_fonts/font = ExtResource("2_fccik")
 theme_override_font_sizes/font_size = 40
+text = "Score: 000"
 
 [node name="LabelLives" type="Label" parent="." unique_id=2002278845]
 anchors_preset = 1
@@ -26,6 +28,22 @@ grow_horizontal = 0
 theme_override_fonts/font = ExtResource("2_fccik")
 theme_override_font_sizes/font_size = 40
 text = "Lives: 3"
+
+[node name="LabelBestScore" type="Label" parent="." unique_id=1956321380]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -337.0
+offset_top = -63.0
+offset_right = -14.554077
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_fccik")
+theme_override_font_sizes/font_size = 40
+text = "Best Score: 10000"
 
 [node name="Menu" type="VBoxContainer" parent="." unique_id=890483940]
 offset_left = 447.0
@@ -45,5 +63,8 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_fccik")
 theme_override_font_sizes/font_size = 50
 text = "Difficulty"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=201028160]
+stream = ExtResource("3_bjfho")
 
 [connection signal="pressed" from="Menu/ButtonStart" to="." method="_on_button_start_pressed"]
