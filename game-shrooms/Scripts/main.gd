@@ -2,6 +2,8 @@ extends Node2D
 
 @onready var timer: Timer = $Timer
 @onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var audio_stream_player_2d_2: AudioStreamPlayer2D = $AudioStreamPlayer2D2
+
 
 var object_scene: PackedScene = preload("res://Scenes/shrooms.tscn")
 
@@ -43,6 +45,12 @@ func delete_spawn(instance):
 func _ready() -> void:
 	add_lives.connect($HUD.new_lives)
 	$HUD.start_game.connect(on_start_game)
+	play_music()
 
 func on_start_game() -> void:
 	_on_timer_timeout()
+
+func play_music():
+	for i in range (100):
+		audio_stream_player_2d_2.play()
+		await audio_stream_player_2d_2.finished

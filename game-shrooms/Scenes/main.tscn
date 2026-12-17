@@ -2,9 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://bj7j1h420sm4s" path="res://Sprite/vecteezy_green-grass-background-grass-landscape-green-field_52434071.jpg" id="1_8gbba"]
 [ext_resource type="Script" uid="uid://blofu8u748msj" path="res://Scripts/main.gd" id="1_kry3j"]
-[ext_resource type="PackedScene" uid="uid://b0jq4gvow52uq" path="res://Scenes/character.tscn" id="2_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://b2f3dj62y6ou2" path="res://Scenes/character.tscn" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://cig0vnjyfnc03" path="res://Scenes/hud.tscn" id="4_jjvhh"]
 [ext_resource type="AudioStream" uid="uid://bcvjwctqfcl1t" path="res://Sprite/shrawangaikwad-bass-drop-186085.mp3" id="5_kry3j"]
+[ext_resource type="AudioStream" uid="uid://cbqyhbxc5x8ik" path="res://Sprite/bombinsound-action-travel-version-7-get-crazy-615502.mp3" id="6_21xkr"]
 
 [node name="Main" type="Node2D" unique_id=832151065]
 script = ExtResource("1_kry3j")
@@ -27,5 +28,9 @@ wait_time = 2.0
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=100657220]
 stream = ExtResource("5_kry3j")
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=354026731]
+stream = ExtResource("6_21xkr")
+volume_db = -15.325
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

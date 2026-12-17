@@ -67,4 +67,8 @@ text = "Difficulty"
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=201028160]
 stream = ExtResource("3_bjfho")
 
+[node name="LabelGameOver" type="Label" parent="AudioStreamPlayer2D" unique_id=256473978]
+offset_right = 40.0
+offset_bottom = 23.0
+
 [connection signal="pressed" from="Menu/ButtonStart" to="." method="_on_button_start_pressed"]
