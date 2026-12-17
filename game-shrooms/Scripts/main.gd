@@ -8,6 +8,7 @@ var object_scene: PackedScene = preload("res://Scenes/shrooms.tscn")
 signal add_lives(score: int)
 
 var plus_points = 10
+var plus_score = 10
 var plus_lives = -1
 var timer_down: float = 0.02
 var remove_rectangle : Array[Rect2] = [

@@ -1,4 +1,5 @@
 extends CharacterBody2D
+
 @onready var girl_sprite: Sprite2D = $GirlSprite
 
 func _physics_process(delta: float) -> void:
