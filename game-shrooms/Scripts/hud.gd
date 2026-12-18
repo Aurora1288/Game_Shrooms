@@ -7,9 +7,13 @@ extends CanvasLayer
 @onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var label_best_score: Label = $LabelBestScore
 @onready var audio_stream_player_2d_2: AudioStreamPlayer2D = $"../AudioStreamPlayer2D2"
+@onready var label_game_over: Label = $MenuGameOver/LabelGameOver
+@onready var button_back_to_main_menu: Button = $MenuGameOver/ButtonBackToMainMenu
+@onready var menu_game_over: VBoxContainer = $MenuGameOver
 
 
 signal start_game()
+signal game_ended()
 
 var total_lives = 2
 var total_points = 0
@@ -49,11 +53,16 @@ func new_best_score():
 func _ready() -> void:
 	new_points()
 	new_lives()
+	menu_game_over.hide()
+
+func _on_button_back_to_main_menu_pressed():
+	get_tree().reload_current_scene()
 	
-		
 func game_over():
+	game_ended.emit()
 	audio_stream_player_2d_2.stop()
 	audio_stream_player_2d.play()
-	await get_tree().create_timer(2).timeout
-	get_tree().reload_current_scene()
+	menu_game_over.show()
+	
+	#await get_tree().create_timer(2).timeout
 	

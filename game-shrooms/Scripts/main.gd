@@ -31,6 +31,7 @@ func spawn() -> Node2D:
 	instance.position = Vector2(random_x, random_y)
 	add_child(instance)
 	instance.add_points.connect($HUD.new_points)
+	instance.add_to_group("mushrooms")
 	delete_spawn(instance)
 	
 	return(instance)
@@ -45,10 +46,20 @@ func delete_spawn(instance):
 func _ready() -> void:
 	add_lives.connect($HUD.new_lives)
 	$HUD.start_game.connect(on_start_game)
+	$HUD.game_ended.connect(on_game_over)
 	play_music()
 
 func on_start_game() -> void:
 	_on_timer_timeout()
+	
+func on_game_over():
+	timer.stop()
+	delete_spawn_end()
+
+
+func delete_spawn_end():
+	for instance in get_tree().get_nodes_in_group("mushrooms"):
+		instance.queue_free()
 
 func play_music():
 	for i in range (100):

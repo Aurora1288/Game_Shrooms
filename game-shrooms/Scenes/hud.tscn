@@ -46,10 +46,14 @@ theme_override_font_sizes/font_size = 40
 text = "Best Score: 10000"
 
 [node name="Menu" type="VBoxContainer" parent="." unique_id=890483940]
-offset_left = 447.0
-offset_top = 246.0
-offset_right = 688.0
-offset_bottom = 508.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -101.0
+offset_top = 240.0
+offset_right = 139.00024
+offset_bottom = 502.00006
+grow_horizontal = 2
 
 [node name="ButtonStart" type="Button" parent="Menu" unique_id=1252023517]
 layout_mode = 2
@@ -64,11 +68,31 @@ theme_override_fonts/font = ExtResource("2_fccik")
 theme_override_font_sizes/font_size = 50
 text = "Difficulty"
 
+[node name="MenuGameOver" type="VBoxContainer" parent="." unique_id=1184944157]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -101.0
+offset_top = 240.0
+offset_right = 140.0
+offset_bottom = 482.0
+grow_horizontal = 2
+
+[node name="LabelGameOver" type="Label" parent="MenuGameOver" unique_id=256473978]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fccik")
+theme_override_font_sizes/font_size = 50
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="ButtonBackToMainMenu" type="Button" parent="MenuGameOver" unique_id=809679085]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fccik")
+theme_override_font_sizes/font_size = 50
+text = "Back To Main Menu"
+
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=201028160]
 stream = ExtResource("3_bjfho")
 
-[node name="LabelGameOver" type="Label" parent="AudioStreamPlayer2D" unique_id=256473978]
-offset_right = 40.0
-offset_bottom = 23.0
-
 [connection signal="pressed" from="Menu/ButtonStart" to="." method="_on_button_start_pressed"]
+[connection signal="pressed" from="MenuGameOver/ButtonBackToMainMenu" to="." method="_on_button_back_to_main_menu_pressed"]
