@@ -4,7 +4,6 @@ extends Node2D
 @onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var audio_stream_player_2d_2: AudioStreamPlayer2D = $AudioStreamPlayer2D2
 
-
 var object_scene: PackedScene = preload("res://Scenes/shrooms.tscn")
 
 signal add_lives(score: int)
@@ -33,7 +32,6 @@ func spawn() -> Node2D:
 	instance.add_points.connect($HUD.new_points)
 	instance.add_to_group("mushrooms")
 	delete_spawn(instance)
-	
 	return(instance)
 	
 func delete_spawn(instance):
@@ -55,7 +53,6 @@ func on_start_game() -> void:
 func on_game_over():
 	timer.stop()
 	delete_spawn_end()
-
 
 func delete_spawn_end():
 	for instance in get_tree().get_nodes_in_group("mushrooms"):

@@ -10,7 +10,7 @@ extends CanvasLayer
 @onready var label_game_over: Label = $MenuGameOver/LabelGameOver
 @onready var button_back_to_main_menu: Button = $MenuGameOver/ButtonBackToMainMenu
 @onready var menu_game_over: VBoxContainer = $MenuGameOver
-
+@onready var menu: VBoxContainer = $Menu
 
 signal start_game()
 signal game_ended()
@@ -20,8 +20,7 @@ var total_points = 0
 var best_score_save: saves = saves.load_or_create()
 
 func _on_button_start_pressed() -> void:
-	button_start.hide ()
-	button_difficulty.hide ()
+	menu.hide ()
 	start_game.emit()
 
 func new_points(points = 0):
@@ -47,8 +46,6 @@ func new_best_score():
 		best_score_save.best_score = total_points
 		best_score_save.save()
 	label_best_score.text = "Best Score: " + str(best_score_save.best_score)
-	
-	
 
 func _ready() -> void:
 	new_points()
@@ -63,6 +60,5 @@ func game_over():
 	audio_stream_player_2d_2.stop()
 	audio_stream_player_2d.play()
 	menu_game_over.show()
-	
 	#await get_tree().create_timer(2).timeout
 	
