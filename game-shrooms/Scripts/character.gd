@@ -3,23 +3,12 @@ extends CharacterBody2D
 @onready var girl_sprite: Sprite2D = $GirlSprite
 @onready var menu: VBoxContainer = $"../HUD/Menu"
 @onready var menu_game_over: VBoxContainer = $"../HUD/MenuGameOver"
+@export var speed = 0
 
 func _physics_process(delta: float) -> void:
-	var speed = 200
-	var direction: float = 0.0
+	speed = 225
 	if not menu.visible and not menu_game_over.visible:
-		if (Input.is_action_pressed("ui_left")):
-			direction -= 1.0
-			position.x += delta * speed * direction
-			$GirlSprite.flip_h = true
-		elif (Input.is_action_pressed("ui_right")):
-			direction += 1.0
-			position.x += delta * speed * direction
-			$GirlSprite.flip_h = false
-		elif (Input.is_action_pressed("ui_up")):
-			direction -= 1.0
-			position.y += delta * speed * direction
-		elif (Input.is_action_pressed("ui_down")):
-			direction += 1.0
-			position.y += delta * speed * direction
-	
+		var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+		position += delta * speed * direction
+		if direction.x < 0 or direction.x > 0:
+			girl_sprite.flip_h = direction.x < 0

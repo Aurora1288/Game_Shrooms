@@ -62,3 +62,9 @@ func game_over():
 	menu_game_over.show()
 	#await get_tree().create_timer(2).timeout
 	
+
+
+func _on_button_difficulty_pressed() -> void:
+	if get_tree().current_scene.scene_file_path == "res://Scenes/main.tscn":
+		get_tree().change_scene_to_file("res://Scenes/main_2.tscn")
+	else: get_tree().change_scene_to_file("res://Scenes/main.tscn")

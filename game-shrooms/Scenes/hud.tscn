@@ -95,4 +95,5 @@ text = "Back To Main Menu"
 stream = ExtResource("3_bjfho")
 
 [connection signal="pressed" from="Menu/ButtonStart" to="." method="_on_button_start_pressed"]
+[connection signal="pressed" from="Menu/ButtonDifficulty" to="." method="_on_button_difficulty_pressed"]
 [connection signal="pressed" from="MenuGameOver/ButtonBackToMainMenu" to="." method="_on_button_back_to_main_menu_pressed"]

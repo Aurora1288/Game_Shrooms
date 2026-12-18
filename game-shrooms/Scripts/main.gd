@@ -5,13 +5,13 @@ extends Node2D
 @onready var audio_stream_player_2d_2: AudioStreamPlayer2D = $AudioStreamPlayer2D2
 
 var object_scene: PackedScene = preload("res://Scenes/shrooms.tscn")
+@export var timer_down: float = 0.01
 
 signal add_lives(score: int)
 
 var plus_points = 10
 var plus_score = 10
 var plus_lives = -1
-var timer_down: float = 0.02
 var remove_rectangle : Array[Rect2] = [
 	Rect2(0,0,75,220),
 	Rect2(0,950,75,1150)]
